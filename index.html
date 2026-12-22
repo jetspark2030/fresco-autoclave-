@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1121: Fresco Autoclave</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <div class="stage-frame" id="stageFrame">
+      <canvas id="gameCanvas" width="1280" height="720" aria-label="G1121: Fresco Autoclave game canvas"></canvas>
+
+      <!-- Quick Utility Buttons during gameplay -->
+      <div class="utility-bar hidden" id="utilityBar">
+        <button class="util-btn" id="btnPauseTop" title="Pause / Resume (P)" aria-label="Pause">❚❚</button>
+        <button class="util-btn" id="btnRestartTop" title="Restart Level (R)" aria-label="Restart">↻</button>
+        <button class="util-btn" id="btnMuteTop" title="Mute / Unmute (U)" aria-label="Toggle Sound">♪</button>
+      </div>
+
+      <!-- MAIN MENU -->
+      <section class="overlay" id="menuOverlay" data-screen="MENU">
+        <div class="panel menu-panel">
+          <div class="crest">✦ ❖ ✦</div>
+          <p class="eyebrow">RENAISSANCE DOME RESTORATION · G1121</p>
+          <h1 class="game-title">FRESCO<br /><span>AUTOCLAVE</span></h1>
+          <p class="tagline">
+            Regulate plaster-mosaic autoclave networks across cathedral dome scaffolds.
+            Hold safe pressure &amp; temperature bands, preserve wet lime plaster, and keep sound-sensitive sentries asleep.
+          </p>
+          <div class="menu-actions">
+            <button class="brass-btn primary wide" id="btnStartGame">Start Game</button>
+            <div class="menu-grid">
+              <button class="brass-btn" id="btnLevelSelect">Level Selection</button>
+              <button class="brass-btn" id="btnHowToPlay">How to Play</button>
+              <button class="brass-btn" id="btnSettings">Settings</button>
+              <button class="brass-btn" id="btnCredits">Credits</button>
+            </div>
+          </div>
+          <p class="progress-summary" id="menuProgressSummary">Progress saved locally · 1 / 5 levels unlocked</p>
+        </div>
+      </section>
+
+      <!-- LEVEL SELECT -->
+      <section class="overlay hidden" id="levelSelectOverlay" data-screen="LEVEL_SELECT">
+        <div class="panel wide-panel">
+          <div class="crest">❖ LEVEL ARCHIVE ❖</div>
+          <h2>Select Restoration Stage</h2>
+          <p class="subcopy">Complete each stage to unlock the next dome vault. Best scores and stars are saved automatically.</p>
+          <div class="level-grid" id="levelGrid"></div>
+          <div class="overlay-actions">
+            <button class="brass-btn" id="btnLevelBack">Back to Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO PLAY -->
+      <section class="overlay hidden" id="howToPlayOverlay">
+        <div class="panel wide-panel left-text">
+          <div class="crest">❖ APPRENTICE MANUAL ❖</div>
+          <h2 class="centered">How to Play</h2>
+          <div class="manual-grid">
+            <div class="manual-card">
+              <h3>1. Assign &amp; Sterilize Trays</h3>
+              <p>Click an unprocessed <strong>Sealed Tray</strong> to load it into a free autoclave (or press <strong>Space</strong> to start the cycle). Each autoclave follows 7 stages: <em>Preparation → Heating → Pressurization → Sterilization Hold → Depressurization → Cooling → Completed</em>.</p>
+            </div>
+            <div class="manual-card">
+              <h3>2. Pressure &amp; Temperature</h3>
+              <p>Use <strong>Pump / Release</strong> (or <strong>A / D</strong>) to stay inside the <strong>green safe pressure band</strong>. Toggle <strong>Heat / Cool</strong> (or <strong>W / S</strong>) to keep temperature in range during the hold stage. Leaving the band pauses or resets the hold timer.</p>
+            </div>
+            <div class="manual-card">
+              <h3>3. Drying Lime Plaster</h3>
+              <p>The dome's fresco plaster dries from <em>Fresh → Drying → Nearly Dry → Critical</em>. Click the <strong>Mist Cistern (M)</strong> to re-wet plaster before it hits 100%.</p>
+            </div>
+            <div class="manual-card">
+              <h3>4. Sound-Sensitive Sentries</h3>
+              <p>In later stages, sentries patrol the central walkway. Every action makes noise based on distance. Toggle <strong>Quiet Mode</strong> on an autoclave to soften noise when sentries walk nearby!</p>
+            </div>
+          </div>
+          <div class="keys-strip">
+            <span><kbd>Click</kbd> Select tray / autoclave / valve</span>
+            <span><kbd>A / D</kbd> Adjust Pressure</span>
+            <span><kbd>W / S</kbd> Heat / Cool</span>
+            <span><kbd>Space</kbd> Start / Vent Cycle</span>
+            <span><kbd>Q</kbd> Quiet Mode</span>
+            <span><kbd>M</kbd> Mist Plaster</span>
+            <span><kbd>P / Esc</kbd> Pause</span>
+            <span><kbd>R</kbd> Restart</span>
+          </div>
+          <div class="overlay-actions">
+            <button class="brass-btn primary" id="btnHowBack">Back to Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="overlay hidden" id="settingsOverlay">
+        <div class="panel compact-panel">
+          <div class="crest">❖ WORKSHOP SETTINGS ❖</div>
+          <h2>Audio &amp; Controls</h2>
+          <div class="setting-row">
+            <label for="volumeSlider">Master Volume</label>
+            <input type="range" id="volumeSlider" min="0" max="100" value="65" />
+            <span id="volumeLabel">65%</span>
+          </div>
+          <div class="setting-row">
+            <label for="muteToggle">Mute All Audio</label>
+            <input type="checkbox" id="muteToggle" />
+          </div>
+          <div class="setting-row">
+            <label for="quietDefaultToggle">Start in Quiet Mode</label>
+            <input type="checkbox" id="quietDefaultToggle" />
+          </div>
+          <div class="setting-row danger">
+            <label>Reset Saved Progress</label>
+            <button class="brass-btn small" id="btnResetProgress">Reset Data</button>
+          </div>
+          <div class="overlay-actions">
+            <button class="brass-btn primary" id="btnSettingsBack">Save &amp; Back</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CREDITS -->
+      <section class="overlay hidden" id="creditsOverlay">
+        <div class="panel compact-panel">
+          <div class="crest">✦ ❖ ✦</div>
+          <h2>Credits</h2>
+          <p class="subcopy">
+            <strong>G1121: Fresco Autoclave</strong><br />
+            A cycle-driven pressure management simulation built with HTML5 Canvas, procedural Web Audio, and modular Vanilla JavaScript.
+          </p>
+          <p class="credit-note">
+            Note: All pressure, temperature, and sterilization values use a fictional game scale designed solely for entertainment and gameplay balance—never for real-world autoclave operation.
+          </p>
+          <div class="overlay-actions">
+            <button class="brass-btn primary" id="btnCreditsBack">Back to Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAUSE -->
+      <section class="overlay hidden" id="pauseOverlay" data-screen="PAUSED">
+        <div class="panel compact-panel">
+          <div class="crest">❖ PAUSED ❖</div>
+          <h2>Simulation Frozen</h2>
+          <p class="subcopy">Timers, autoclaves, sentries, and plaster drying are paused.</p>
+          <div class="overlay-actions stacked">
+            <button class="brass-btn primary wide" id="btnResume">Resume (P)</button>
+            <button class="brass-btn wide" id="btnPauseRestart">Restart Level (R)</button>
+            <button class="brass-btn wide" id="btnPauseLevelSelect">Level Selection</button>
+            <button class="brass-btn wide" id="btnPauseMenu">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEVEL COMPLETE -->
+      <section class="overlay hidden" id="levelCompleteOverlay" data-screen="LEVEL_COMPLETE">
+        <div class="panel compact-panel">
+          <div class="crest">✦ STAGE COMPLETE ✦</div>
+          <h2 id="lcTitle">Fresco Restored!</h2>
+          <div class="stars-display" id="lcStars">★★★</div>
+          <div class="stats-grid" id="lcStats"></div>
+          <div class="overlay-actions">
+            <button class="brass-btn primary" id="btnLcNext">Next Level</button>
+            <button class="brass-btn" id="btnLcReplay">Replay</button>
+            <button class="brass-btn" id="btnLcMenu">Level Select</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME OVER -->
+      <section class="overlay hidden" id="gameOverOverlay" data-screen="GAME_OVER">
+        <div class="panel compact-panel">
+          <div class="crest">❖ RESTORATION FAILED ❖</div>
+          <h2 id="goTitle">Cycle Interrupted</h2>
+          <p class="subcopy" id="goReason">The lime plaster dried before every tray was sterilized.</p>
+          <div class="stats-grid" id="goStats"></div>
+          <div class="overlay-actions">
+            <button class="brass-btn primary" id="btnGoRetry">Retry (R)</button>
+            <button class="brass-btn" id="btnGoMenu">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VICTORY -->
+      <section class="overlay hidden" id="victoryOverlay" data-screen="VICTORY">
+        <div class="panel wide-panel">
+          <div class="crest">✦ GRAND MASTER OF THE DOME ✦</div>
+          <h2>All Five Vaults Completed!</h2>
+          <p class="subcopy">You mastered every plaster-mosaic autoclave network, preserved the frescoes, and kept the cathedral guardians asleep.</p>
+          <div class="victory-summary" id="victorySummary"></div>
+          <div class="overlay-actions">
+            <button class="brass-btn primary" id="btnVictoryReplay">Play Level Select</button>
+            <button class="brass-btn" id="btnVictoryMenu">Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modular Vanilla JS Architecture (ordered for classic global scope compatibility) -->
+  <script src="collision.js"></script>
+  <script src="soundSystem.js"></script>
+  <script src="effects.js"></script>
+  <script src="pressureSystem.js"></script>
+  <script src="temperatureSystem.js"></script>
+  <script src="sterilization.js"></script>
+  <script src="autoclave.js"></script>
+  <script src="plasterSystem.js"></script>
+  <script src="sentrySystem.js"></script>
+  <script src="levels.js"></script>
+  <script src="gameEngine.js"></script>
+  <script src="controls.js"></script>
+  <script src="ui.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
