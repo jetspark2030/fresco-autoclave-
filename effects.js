@@ -73,6 +73,25 @@ window.FrescoGame.Effects = {
     this.emitSteam(fx, x, y - 16, 12, 1.05, false, "rgba(116,228,220,0.75)");
   },
 
+  emitSealBurst(fx, x, y, count = 16) {
+    const colors = ["#ffe380", "#f0ca72", "#7ff0c4", "#fff6d6"];
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+      const spd = 48 + Math.random() * 88;
+      fx.particles.push({
+        x,
+        y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd - 20,
+        r: 3 + Math.random() * 4,
+        life: 0.6 + Math.random() * 0.45,
+        maxLife: 1.05,
+        color: colors[i % colors.length],
+        isSteam: false
+      });
+    }
+  },
+
   emitText(fx, x, y, text, color = "#fff2c6", life = 1.15) {
     fx.floatingTexts.push({ x, y, text, color, life, maxLife: life, vy: -32 });
   },
