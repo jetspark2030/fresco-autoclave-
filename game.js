@@ -609,11 +609,9 @@
 
   function drawHUD() {
     if (!Engine.levelCfg) return;
-    const done = Engine.trays.filter((t) => t.status === "sterilized").length;
-    const total = Engine.trays.length;
-    const dry = Engine.plaster ? Engine.plaster.dryness : 0;
-    const cond = Plaster.getCondition(dry);
-    const maxAlert = Engine.sentries.reduce((m, s) => Math.max(m, s.alert), 0);
+    const snap = Engine.getHudSnapshot();
+    const cond = Plaster.getCondition(snap.dryness);
+    const dryCol = Plaster.getDrynessColor(snap.dryness);
 
     ctx.fillStyle = "rgba(22, 18, 14, 0.86)";
     roundRect(14, 10, 1110, 50, 8);
@@ -628,12 +626,12 @@
     ctx.fillText(`LVL ${Engine.levelCfg.id} · ${Engine.levelCfg.name}`, 28, 30);
     ctx.font = "600 10.5px system-ui, sans-serif";
     ctx.fillStyle = "#d9b975";
-    ctx.fillText(`SCORE: ${Math.round(Engine.score)} · TIME: ${Math.ceil(Engine.timeRemaining)}s`, 28, 47);
+    ctx.fillText(`SCORE: ${snap.score} · TIME: ${snap.timeRemaining}s`, 28, 47);
 
-    hudBar(295, 20, 140, "TRAYS", `${done}/${total}`, done / Math.max(1, total), "#f1c453");
-    hudBar(465, 20, 205, `PLASTER (${cond.toUpperCase()})`, `${Math.round(dry)}%`, dry / 100, dry >= 80 ? "#ff6854" : dry >= 55 ? "#f2b84b" : "#4ec4b8");
-    hudBar(700, 20, 180, "SENTRY ALERT", `${Math.round(maxAlert)}%`, maxAlert / 100, maxAlert >= 65 ? "#ff5c4a" : maxAlert >= 25 ? "#f5be4f" : "#62c997");
-    hudBar(910, 20, 190, "NETWORK", `${Engine.machines.length} NODES`, 1, "#d4a64c");
+    hudBar(295, 20, 140, "TRAYS", `${snap.traysDone}/${snap.traysTotal}`, snap.traysDone / Math.max(1, snap.traysTotal), "#f1c453");
+    hudBar(465, 20, 205, `PLASTER (${cond.toUpperCase()})`, `${Math.round(snap.dryness)}%`, snap.dryness / 100, dryCol);
+    hudBar(700, 20, 180, "SENTRY ALERT", `${Math.round(snap.maxAlert)}%`, snap.maxAlert / 100, snap.maxAlert >= 65 ? "#ff5c4a" : snap.maxAlert >= 25 ? "#f5be4f" : "#62c997");
+    hudBar(910, 20, 190, `NEXT GUST (${Engine.machines.length} NODES)`, `${snap.gustTimer}s`, snap.gustProgress, snap.gustProgress > 0.8 ? "#ff9e5e" : "#d4a64c");
 
     // Subtle objective ribbon
     if (Engine.state === "PLAYING") {
