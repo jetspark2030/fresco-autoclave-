@@ -34,5 +34,27 @@ window.FrescoGame.Collision = {
 
   mistHitsTile(wave, tile) {
     return this.distance(wave.x, wave.y, tile.x, tile.y) <= wave.r;
+  },
+
+  clamp(val, min, max) {
+    return Math.max(min, Math.min(max, val));
+  },
+
+  getClosestPointOnRect(cx, cy, rect) {
+    return {
+      x: this.clamp(cx, rect.x, rect.x + rect.w),
+      y: this.clamp(cy, rect.y, rect.y + rect.h)
+    };
+  },
+
+  segmentCircleIntersect(ax, ay, bx, by, cx, cy, r) {
+    const abx = bx - ax;
+    const aby = by - ay;
+    const lenSq = abx * abx + aby * aby;
+    if (lenSq === 0) return this.distance(ax, ay, cx, cy) <= r;
+    const t = this.clamp(((cx - ax) * abx + (cy - ay) * aby) / lenSq, 0, 1);
+    const px = ax + t * abx;
+    const py = ay + t * aby;
+    return this.distance(px, py, cx, cy) <= r;
   }
 };
