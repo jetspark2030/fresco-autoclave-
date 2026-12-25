@@ -87,5 +87,18 @@ window.FrescoGame.AutoclaveSystem = {
     if (machine.stage === "PRESSURIZATION" || machine.pressurizing) return "pressurizing";
     if (machine.stage === "HEATING" || machine.heating) return "heating";
     return "idle";
+  },
+
+  getMachineSummary(machine) {
+    return {
+      id: machine.id,
+      label: machine.label,
+      stage: machine.stage,
+      visualState: this.getVisualState(machine),
+      pressure: Math.round(machine.pressure),
+      temperature: Math.round(machine.temperature),
+      quietMode: machine.quietMode,
+      busy: machine.assignedTrayId !== null
+    };
   }
 };
