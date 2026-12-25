@@ -97,5 +97,17 @@ window.FrescoGame.SentrySystem = {
     }
 
     return maxAlert;
+  },
+
+  getAlertSummary(sentries) {
+    let maxAlert = 0;
+    let listening = 0;
+    let alerted = 0;
+    for (const s of sentries) {
+      if (s.alert > maxAlert) maxAlert = s.alert;
+      if (s.state === "alerted") alerted += 1;
+      else if (s.state === "listening") listening += 1;
+    }
+    return { maxAlert, listening, alerted };
   }
 };
