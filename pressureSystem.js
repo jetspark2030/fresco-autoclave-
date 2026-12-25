@@ -4,11 +4,20 @@ window.FrescoGame = window.FrescoGame || {};
 window.FrescoGame.PressureSystem = {
   MIN: 0,
   MAX: 100,
+  OVERPRESSURE_THRESHOLD: 89,
 
   getStatus(machine) {
     if (machine.pressure < machine.safeMin) return "below";
     if (machine.pressure > machine.safeMax) return "above";
     return "safe";
+  },
+
+  getNormalized(machine) {
+    return Math.max(0, Math.min(1, (machine.pressure - this.MIN) / (this.MAX - this.MIN)));
+  },
+
+  isOverpressure(machine) {
+    return machine.pressure >= this.OVERPRESSURE_THRESHOLD;
   },
 
   adjust(machine, delta) {
