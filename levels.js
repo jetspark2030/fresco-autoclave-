@@ -133,3 +133,11 @@ window.FrescoGame.LEVELS = [
     ]
   }
 ];
+
+window.FrescoGame.getLevelById = function (id) {
+  return window.FrescoGame.LEVELS.find((l) => l.id === id) || window.FrescoGame.LEVELS[0];
+};
+
+window.FrescoGame.getTotalTraysCount = function () {
+  return window.FrescoGame.LEVELS.reduce((sum, l) => sum + l.trays.length, 0);
+};
