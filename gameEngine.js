@@ -192,6 +192,7 @@ window.FrescoGame.Engine = (function () {
       if (!m) return;
       m.quietMode = !m.quietMode;
       this.adjustments += 1;
+      if (window.FrescoGame.SoundSystem) window.FrescoGame.SoundSystem.quietToggle(m.quietMode);
       window.FrescoGame.Effects.emitText(
         this.fx,
         m.x,
@@ -352,7 +353,7 @@ window.FrescoGame.Engine = (function () {
             onComplete: (mach, completedTray) => {
               this.score += 300;
               window.FrescoGame.PlasterSystem.coolBonus(this.plaster, 8);
-              FX.emitSteam(this.fx, mach.x, mach.y - 10, 12, 1.0, false, "rgba(247,214,116,0.85)");
+              FX.emitSealBurst(this.fx, mach.x, mach.y - 10, 18);
               FX.emitText(this.fx, mach.x, mach.y - 90, `${completedTray.label} Sterilized! +300`, "#ffe380", 1.45);
               if (Sound) Sound.trayComplete();
             }
@@ -501,6 +502,24 @@ window.FrescoGame.Engine = (function () {
     resetProgress() {
       this.progress = { unlocked: 1, levels: {} };
       saveProgress(this.progress);
+    },
+
+    getHudSnapshot() {
+      const done = this.trays.filter((t) => t.status === "sterilized").length;
+      const alertSummary = window.FrescoGame.SentrySystem.getAlertSummary(this.sentries);
+      return {
+        levelId: this.levelId,
+        score: Math.round(this.score),
+        timeRemaining: Math.ceil(this.timeRemaining),
+        traysDone: done,
+        traysTotal: this.trays.length,
+        dryness: this.plaster ? this.plaster.dryness : 0,
+        gustTimer: this.plaster ? Math.ceil(this.plaster.gustTimer) : 0,
+        gustProgress: this.plaster ? window.FrescoGame.PlasterSystem.getGustProgress(this.plaster) : 0,
+        maxAlert: alertSummary.maxAlert,
+        listening: alertSummary.listening,
+        alerted: alertSummary.alerted
+      };
     }
   };
 
