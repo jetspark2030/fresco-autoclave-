@@ -44,6 +44,17 @@ window.FrescoGame.PlasterSystem = {
     return "Critical";
   },
 
+  getDrynessColor(dryness) {
+    if (dryness >= 80) return "#ff6854";
+    if (dryness >= 55) return "#f2b84b";
+    return "#4ec4b8";
+  },
+
+  getGustProgress(plaster) {
+    if (!plaster || !plaster.gustInterval) return 0;
+    return Math.max(0, Math.min(1, 1 - plaster.gustTimer / plaster.gustInterval));
+  },
+
   mist(plaster) {
     if (plaster.mistCooldown > 0) return false;
     plaster.mistCooldown = plaster.mistCooldownMax;
