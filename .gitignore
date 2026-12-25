@@ -1,0 +1,5 @@
+# Local helper and OS files
+serve.ps1
+.DS_Store
+Thumbs.db
+*.log
