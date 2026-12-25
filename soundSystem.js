@@ -120,6 +120,12 @@ window.FrescoGame = window.FrescoGame || {};
     trayAssign() {
       tone(392, 0.12, "triangle", 0.06, 440);
     },
+    buttonClick() {
+      tone(520, 0.045, "triangle", 0.032, 420);
+    },
+    quietToggle(enabled) {
+      tone(enabled ? 310 : 440, 0.09, "sine", 0.04, enabled ? 250 : 520);
+    },
     trayComplete() {
       tone(523.25, 0.16, "triangle", 0.08);
       setTimeout(() => tone(659.25, 0.18, "triangle", 0.08), 90);
