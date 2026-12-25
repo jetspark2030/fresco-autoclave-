@@ -283,6 +283,13 @@ h2 {
   transform: translateY(1px);
 }
 
+.brass-btn:focus-visible,
+.util-btn:focus-visible,
+.lvl-card:focus-visible {
+  outline: 2.5px solid var(--brass-light);
+  outline-offset: 2px;
+}
+
 /* Level Select Grid */
 .level-grid {
   display: grid;
