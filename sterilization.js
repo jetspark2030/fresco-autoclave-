@@ -12,6 +12,23 @@ window.FrescoGame.SterilizationSystem = {
     "COMPLETED"
   ],
 
+  getStageIndex(stage) {
+    return this.STAGES.indexOf(stage);
+  },
+
+  getStageLabel(stage) {
+    const labels = {
+      PREPARATION: "Preparation",
+      HEATING: "Heating",
+      PRESSURIZATION: "Pressurizing",
+      STERILIZATION_HOLD: "Sterilizing Hold",
+      DEPRESSURIZATION: "Depressurizing",
+      COOLING: "Cooling",
+      COMPLETED: "Completed"
+    };
+    return labels[stage] || stage;
+  },
+
   update(machine, tray, dt, rules, callbacks) {
     if (!tray || tray.status === "sterilized" || tray.status === "failed") {
       machine.stage = "PREPARATION";
