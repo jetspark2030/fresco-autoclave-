@@ -26,8 +26,8 @@ window.FrescoGame.UI = (function () {
       const Sound = window.FrescoGame.SoundSystem;
 
       // Utility bar buttons
-      byId("btnPauseTop").addEventListener("click", () => engine.togglePause());
-      byId("btnRestartTop").addEventListener("click", () => engine.startLevel(engine.levelId));
+      byId("btnPauseTop").addEventListener("click", () => { Sound.buttonClick(); engine.togglePause(); });
+      byId("btnRestartTop").addEventListener("click", () => { Sound.buttonClick(); engine.startLevel(engine.levelId); });
       byId("btnMuteTop").addEventListener("click", () => {
         const m = Sound.toggleMute();
         byId("btnMuteTop").textContent = m ? "✕" : "♪";
@@ -36,10 +36,12 @@ window.FrescoGame.UI = (function () {
 
       // Main Menu buttons
       byId("btnStartGame").addEventListener("click", () => {
+        Sound.buttonClick();
         const startLvl = Math.min(engine.progress.unlocked, 5);
         engine.startLevel(startLvl);
       });
       byId("btnLevelSelect").addEventListener("click", () => {
+        Sound.buttonClick();
         this.renderLevelSelect(engine);
         engine.setState("LEVEL_SELECT");
       });
