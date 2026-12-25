@@ -4,11 +4,20 @@ window.FrescoGame = window.FrescoGame || {};
 window.FrescoGame.TemperatureSystem = {
   AMBIENT: 24,
   MAX: 140,
+  OVERHEAT_THRESHOLD: 122,
 
   getStatus(machine) {
     if (machine.temperature < machine.tempMin) return "below";
     if (machine.temperature > machine.tempMax) return "above";
     return "safe";
+  },
+
+  getNormalized(machine) {
+    return Math.max(0, Math.min(1, (machine.temperature - this.AMBIENT) / (this.MAX - this.AMBIENT)));
+  },
+
+  isOverheating(machine) {
+    return machine.temperature >= this.OVERHEAT_THRESHOLD;
   },
 
   adjust(machine, delta) {
