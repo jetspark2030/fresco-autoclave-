@@ -18,6 +18,7 @@ Control plaster-mosaic autoclave networks high inside Renaissance dome scaffolds
 - **Drying Lime Plaster System:** Fresco tiles transition from `Fresh → Drying → Nearly Dry → Critical` with periodic warm drying gusts. Trigger the **Mist Cistern (`M`)** to sweep a cooling moisture wave across the dome.
 - **Sound-Sensitive Sentries & Noise Propagation:** Actions emit expanding sound-ripple sprites that collide with sentry hearing radii based on distance. Toggle **Quiet Mode (`Q`)** to reduce noise when sentries walk nearby.
 - **Scoring, Stars & Persistence:** Score rewards pressure/temperature stability, sealed trays, remaining time, plaster preservation, and stealth. Unlocked levels, best scores, stars, and audio preferences persist in `localStorage`.
+- **Polish & Accessibility:** Live drying-gust countdown HUD indicator, golden mosaic seal burst particles, subtle button-click & quiet-mode audio cues, and keyboard focus-visible highlights.
 
 ---
 
